@@ -1,0 +1,188 @@
+/*
+ * 1bitcn. Everything here is drawn with one ink on one paper.
+ *
+ * Choose a pair with data-palette on <html>, or on any element that also has
+ * data-bit-root. data-invert="on" swaps ink and paper. For a pair of your
+ * own, set --bit-ink, --bit-paper and color-scheme on that element, after
+ * this file. Keep them at 4.5:1 or more: text uses both.
+ */
+
+:is(:root, [data-bit-root]):is(:not([data-palette]), [data-palette="riso"]):not(
+    [data-invert="on"]
+  ) {
+  --bit-ink: #1e2a84;
+  --bit-paper: #f3f0e8;
+  --bit-quiet-w: 73.5%;
+  color-scheme: light;
+}
+:is(:root, [data-bit-root]):is(:not([data-palette]), [data-palette="riso"])[data-invert="on"] {
+  --bit-ink: #f3f0e8;
+  --bit-paper: #1e2a84;
+  --bit-quiet-w: 72%;
+  color-scheme: dark;
+}
+:is(:root, [data-bit-root]):is([data-palette="ditto"]):not([data-invert="on"]) {
+  --bit-ink: #3b2178;
+  --bit-paper: #f3f0f8;
+  --bit-quiet-w: 73%;
+  color-scheme: light;
+}
+:is(:root, [data-bit-root]):is([data-palette="ditto"])[data-invert="on"] {
+  --bit-ink: #f3f0f8;
+  --bit-paper: #3b2178;
+  --bit-quiet-w: 72%;
+  color-scheme: dark;
+}
+:is(:root, [data-bit-root]):is([data-palette="rosewood"]):not([data-invert="on"]) {
+  --bit-ink: #4a1630;
+  --bit-paper: #fbe7ec;
+  --bit-quiet-w: 72%;
+  color-scheme: light;
+}
+:is(:root, [data-bit-root]):is([data-palette="rosewood"])[data-invert="on"] {
+  --bit-ink: #fbe7ec;
+  --bit-paper: #4a1630;
+  --bit-quiet-w: 72%;
+  color-scheme: dark;
+}
+:is(:root, [data-bit-root]):is([data-palette="oxblood"]):not([data-invert="on"]) {
+  --bit-ink: #5a1424;
+  --bit-paper: #f6eee9;
+  --bit-quiet-w: 72%;
+  color-scheme: light;
+}
+:is(:root, [data-bit-root]):is([data-palette="oxblood"])[data-invert="on"] {
+  --bit-ink: #f6eee9;
+  --bit-paper: #5a1424;
+  --bit-quiet-w: 72%;
+  color-scheme: dark;
+}
+:is(:root, [data-bit-root]):is([data-palette="hazard"]):not([data-invert="on"]) {
+  --bit-ink: #24140a;
+  --bit-paper: #ffb463;
+  --bit-quiet-w: 72.5%;
+  color-scheme: light;
+}
+:is(:root, [data-bit-root]):is([data-palette="hazard"])[data-invert="on"] {
+  --bit-ink: #ffb463;
+  --bit-paper: #24140a;
+  --bit-quiet-w: 72%;
+  color-scheme: dark;
+}
+:is(:root, [data-bit-root]):is([data-palette="manila"]):not([data-invert="on"]) {
+  --bit-ink: #3a2414;
+  --bit-paper: #f6e7b4;
+  --bit-quiet-w: 72%;
+  color-scheme: light;
+}
+:is(:root, [data-bit-root]):is([data-palette="manila"])[data-invert="on"] {
+  --bit-ink: #f6e7b4;
+  --bit-paper: #3a2414;
+  --bit-quiet-w: 72%;
+  color-scheme: dark;
+}
+:is(:root, [data-bit-root]):is([data-palette="ledger"]):not([data-invert="on"]) {
+  --bit-ink: #123f2f;
+  --bit-paper: #ecf1e6;
+  --bit-quiet-w: 75.5%;
+  color-scheme: light;
+}
+:is(:root, [data-bit-root]):is([data-palette="ledger"])[data-invert="on"] {
+  --bit-ink: #ecf1e6;
+  --bit-paper: #123f2f;
+  --bit-quiet-w: 72%;
+  color-scheme: dark;
+}
+:is(:root, [data-bit-root]):is([data-palette="petrol"]):not([data-invert="on"]) {
+  --bit-ink: #0c3a44;
+  --bit-paper: #e5efee;
+  --bit-quiet-w: 74.5%;
+  color-scheme: light;
+}
+:is(:root, [data-bit-root]):is([data-palette="petrol"])[data-invert="on"] {
+  --bit-ink: #e5efee;
+  --bit-paper: #0c3a44;
+  --bit-quiet-w: 72%;
+  color-scheme: dark;
+}
+:is(:root, [data-bit-root]):is([data-palette="amber"]):not([data-invert="on"]) {
+  --bit-ink: #fbbf24;
+  --bit-paper: #1c1917;
+  --bit-quiet-w: 72%;
+  color-scheme: dark;
+}
+:is(:root, [data-bit-root]):is([data-palette="amber"])[data-invert="on"] {
+  --bit-ink: #1c1917;
+  --bit-paper: #fbbf24;
+  --bit-quiet-w: 72%;
+  color-scheme: light;
+}
+
+/* The tones between the two: mixes of ink into paper, one job each. */
+:root,
+[data-bit-root] {
+  /* Hover, wells and selected. */
+  --bit-tint-1: color-mix(in srgb, var(--bit-ink) 4%, var(--bit-paper));
+  --bit-tint-2: color-mix(in srgb, var(--bit-ink) 8%, var(--bit-paper));
+  --bit-tint-3: color-mix(in srgb, var(--bit-ink) 12%, var(--bit-paper));
+  /* Dividers and unlit marks. Never text. */
+  --bit-rule: color-mix(in srgb, var(--bit-ink) 35%, var(--bit-paper));
+  /* A second series, targets and ticks. Never text. */
+  --bit-mid: color-mix(in srgb, var(--bit-ink) 50%, var(--bit-paper));
+  /* Secondary text: 4.5:1 on paper, tint 1 and tint 2 in the nine pairs. */
+  --bit-quiet: color-mix(in srgb, var(--bit-ink) var(--bit-quiet-w), var(--bit-paper));
+
+  --bit-hair: 1px solid var(--bit-ink);
+  --bit-border-width: 2px;
+  --bit-radius-control: 8px;
+  --bit-radius-inner-control: 6px;
+  --bit-radius-surface: 9px;
+
+  --bit-motion-fast: 120ms;
+  --bit-motion-moderate: 220ms;
+  --bit-motion-slow: 280ms;
+  --bit-stagger: 24ms;
+  --bit-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bit-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+
+  /* Diagonal hatch as pixel stairs, so it never blurs. */
+  --bit-hatch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 5h1v1H0zM1 4h1v1H1zM2 3h1v1H2zM3 2h1v1H3zM4 1h1v1H4zM5 0h1v1H5z'/%3E%3C/svg%3E");
+}
+
+[data-bit-root]:where(:not(:root)) {
+  background-color: var(--bit-paper);
+  color: var(--bit-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-bit-root] {
+    --bit-motion-fast: 0ms;
+    --bit-motion-moderate: 0ms;
+    --bit-motion-slow: 0ms;
+    --bit-stagger: 0ms;
+  }
+}
+
+/* Two rings, ink over paper, so focus shows on both. */
+[data-bit]:focus-visible,
+[data-bit] :focus-visible {
+  outline: 2px solid var(--bit-ink);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 2px var(--bit-paper),
+    0 0 0 4px var(--bit-ink);
+}
+
+/* High contrast mode has two inks of its own: the reader's. */
+@media (forced-colors: active) {
+  :is(:root, [data-bit-root]):is(:root, [data-bit-root], [data-palette]) {
+    --bit-ink: CanvasText !important;
+    --bit-paper: Canvas !important;
+    color-scheme: light dark;
+  }
+  [data-bit],
+  [data-bit] * {
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "▶️ Dev",
+      "type": "shell",
+      "command": "pnpm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "🧪 Check",
+      "type": "shell",
+      "command": "pnpm",
+      "args": [
+        "run",
+        "check"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "🧹 Format",
+      "type": "shell",
+      "command": "pnpm",
+      "args": [
+        "run",
+        "format"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "🏗️ Build",
+      "type": "shell",
+      "command": "pnpm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "👀 Preview",
+      "type": "shell",
+      "command": "pnpm",
+      "args": [
+        "run",
+        "preview"
+      ],
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

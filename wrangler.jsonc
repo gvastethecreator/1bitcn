@@ -1,0 +1,13 @@
+{
+  // Static files only: the front page and the registry in /r/v1.
+  "name": "1bitcn",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "1bitcn.gvaste.dev", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
